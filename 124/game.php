@@ -3,13 +3,14 @@ require 'config.php';
 $id = (int)($_GET['id'] ?? 0);
 $g = $id ? rawg("games/$id") : null;
 
-$steam = '';
+// Магазины, для которых показываем кнопку: id в RAWG => подпись. Добавьте сюда другие (5 GOG, 2 Xbox, 6 Nintendo).
+$STORES = [1 => 'Steam', 11 => 'Epic Games', 3 => 'PlayStation Store'];
+$links = [];
 if ($g && !empty($g['name'])) {
-    $stores = rawg("games/$id/stores");
-    foreach ($stores['results'] ?? [] as $s) {
-        if ((int)$s['store_id'] === 1) { $steam = $s['url']; break; }   // 1 = Steam
+    foreach (rawg("games/$id/stores")['results'] ?? [] as $s) {
+        $sid = (int)$s['store_id'];
+        if (isset($STORES[$sid]) && !empty($s['url']) && !isset($links[$sid])) $links[$sid] = $s['url'];
     }
-    if (!$steam) $steam = 'https://store.steampowered.com/search/?term=' . urlencode($g['name']);
 }
 ?><!DOCTYPE html>
 <html lang="ru">
@@ -31,7 +32,15 @@ if ($g && !empty($g['name'])) {
       <h1><?= e($g['name']) ?></h1>
       <p class="genres"><?= e(implode(', ', array_column($g['genres'] ?? [], 'name'))) ?></p>
       <div class="desc"><?= nl2br(e($g['description_raw'] ?? 'Описание отсутствует.')) ?></div>
-      <a class="steam" href="<?= e($steam) ?>" target="_blank" rel="noopener">Открыть в Steam</a>
+      <?php if ($links): ?>
+        <div class="stores">
+          <?php foreach ($STORES as $sid => $label): if (isset($links[$sid])): ?>
+            <a class="steam" href="<?= e($links[$sid]) ?>" target="_blank" rel="noopener"><?= e($label) ?></a>
+          <?php endif; endforeach; ?>
+        </div>
+      <?php else: ?>
+        <p class="genres">Ссылок на Steam, Epic Games и PlayStation Store для этой игры нет.</p>
+      <?php endif; ?>
     </div>
   </div>
 <?php endif; ?>
