@@ -1,4 +1,9 @@
-<?php require_once __DIR__ . '/auth.php'; ?><!DOCTYPE html>
+<?php
+require_once __DIR__ . '/auth.php';
+$catalogUser = current_user();
+$catalogLibraryIds = array_map(fn($g) => (int)($g['id'] ?? 0), $catalogUser['library'] ?? []);
+$catalogFavoriteIds = array_map(fn($g) => (int)($g['id'] ?? 0), $catalogUser['favorites'] ?? []);
+?><!DOCTYPE html>
 <html lang="ru"<?= html_attrs() ?>>
 <head>
 <meta charset="utf-8">
@@ -7,6 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="i18n.js"></script>
+<script>window.CATALOG_USER = <?= json_encode(['loggedIn' => (bool)$catalogUser, 'library' => $catalogLibraryIds, 'favorites' => $catalogFavoriteIds], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;</script>
 </head>
 <body>
 <?php $withSearch = true; include_once __DIR__ . '/header.php'; ?>

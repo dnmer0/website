@@ -46,6 +46,7 @@ if ($g && !empty($g['name'])) {
 $lang = current_lang();
 $user = current_user();
 $inLib = $user && $id && in_library($user, $id);
+$inFav = $user && $id && in_array($id, array_map(fn($x) => (int)$x['id'], $user['favorites'] ?? []), true);
 $genreText = ''; $descText = '';
 if ($g && !empty($g['name'])) {
     // переводится только описание (при сбое перевода останется оригинал)
@@ -85,6 +86,12 @@ if ($g && !empty($g['name'])) {
         <?php else: ?>
           <a class="store alt" href="index.php?auth=login&amp;next=<?= rawurlencode('game.php?id=' . $id) ?>">Добавить в собственную библиотеку</a>
           <p class="genres">Войдите, чтобы сохранять игры.</p>
+        <?php endif; ?>
+        <h2 class="favorite-heading">Избранное</h2>
+        <?php if ($user): ?>
+          <button type="button" class="store alt" data-fav="<?= $inFav ? 'remove' : 'add' ?>" data-id="<?= $id ?>" data-text-add="Добавить в любимые игры" data-text-remove="Убрать из любимых игр"><?= $inFav ? 'Убрать из любимых игр' : 'Добавить в любимые игры' ?></button>
+        <?php else: ?>
+          <a class="store alt" href="index.php?auth=login&amp;next=<?= rawurlencode('game.php?id=' . $id) ?>">Добавить в любимые игры</a>
         <?php endif; ?>
       </div>
     <aside class="buy">

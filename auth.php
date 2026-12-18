@@ -94,6 +94,7 @@ function register_user(string $login, string $pass, string $theme): ?string {
             'cred'    => enc(['login' => $login, 'hash' => password_hash($pass, PASSWORD_DEFAULT)]),
             'theme'   => $theme,
             'library' => [],
+            'favorites' => [],
         ];
         return null;
     });
@@ -129,7 +130,7 @@ function current_user(): ?array {
     if ($id) {
         $e = db_read()['users'][$id] ?? null;
         $c = $e ? dec($e['cred'] ?? '') : null;
-        if ($c) $u = ['uid' => $id, 'login' => $c['login'], 'theme' => ($e['theme'] ?? '') === 'light' ? 'light' : 'dark', 'library' => $e['library'] ?? []];
+        if ($c) $u = ['uid' => $id, 'login' => $c['login'], 'theme' => ($e['theme'] ?? '') === 'light' ? 'light' : 'dark', 'library' => $e['library'] ?? [], 'favorites' => $e['favorites'] ?? []];
         else unset($_SESSION['uid']);
     }
     return $u;

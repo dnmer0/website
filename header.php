@@ -37,7 +37,7 @@ $autoOpenAuth = !$me && (is_array($authFlash) || isset($_GET['auth']));
       </button>
       <nav id="profile-menu" class="account-menu profile-menu" hidden aria-label="Меню пользователя">
         <a href="profile.php">Мой профиль</a>
-        <a href="profile.php#library">Библиотека</a>
+        <a href="library.php">Библиотека</a>
       </nav>
     </div>
   <?php else: ?>

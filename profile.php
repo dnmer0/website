@@ -2,7 +2,7 @@
 require_once __DIR__ . '/auth.php';
 $user = current_user();
 if (!$user) { header('Location: index.php?auth=login&next=profile.php'); exit; }
-$lib = array_reverse($user['library'] ?? []);   // новые сверху
+$favorites = array_reverse($user['favorites'] ?? []); // новые сверху
 
 // Подсчитывает частоту жанров по всем играм пользователя и возвращает топ-N.
 function get_top_genres(array $library, int $limit = 5): array {
@@ -63,26 +63,26 @@ $avatarLetter = function_exists('mb_substr') ? mb_strtoupper(mb_substr($user['lo
       <p class="profile-empty-small">Жанры появятся здесь после добавления игр в библиотеку.</p>
       <ol class="genre-list" hidden></ol>
     <?php endif; ?>
-    <p class="genre-total">Всего игр: <strong id="lib-count"><?= count($lib) ?></strong></p>
+    <p class="genre-total">В библиотеке: <strong><?= count($user['library'] ?? []) ?></strong></p>
   </section>
 
-  <section class="profile-library" id="library">
-    <h2>Библиотека</h2>
-    <a class="library-catalog-link" href="index.php">Открыть каталог</a>
-    <?php if ($lib): ?>
-      <ul class="library-list" id="library-list">
-        <?php foreach ($lib as $g): ?>
-          <li class="library-list-item" data-card data-genres="<?= e(json_encode($g['genres'] ?? [], JSON_UNESCAPED_UNICODE)) ?>">
+  <section class="profile-library profile-favorites" id="favorites">
+    <h2>Любимые игры</h2>
+    <a class="library-catalog-link" href="index.php">Найти игры</a>
+    <?php if ($favorites): ?>
+      <ul class="library-list" id="favorites-list">
+        <?php foreach ($favorites as $g): ?>
+          <li class="library-list-item" data-card>
             <a class="library-list-game" href="game.php?id=<?= (int)$g['id'] ?>">
               <?php if (!empty($g['image'])): ?><img src="<?= e($g['image']) ?>" alt="" loading="lazy"><?php else: ?><span class="library-no-image">Нет обложки</span><?php endif; ?>
               <span class="library-game-info"><strong><?= e($g['name']) ?></strong><small><?= !empty($g['genres']) ? e(implode(', ', array_map(fn($x) => is_array($x) ? ($x['name'] ?? '') : $x, $g['genres']))) : 'Жанры не указаны' ?></small></span>
             </a>
-            <button class="rm library-remove" type="button" data-lib="remove" data-id="<?= (int)$g['id'] ?>" title="Убрать из библиотеки" aria-label="Убрать из библиотеки: <?= e($g['name']) ?>">×</button>
+            <button class="rm library-remove" type="button" data-fav="remove" data-id="<?= (int)$g['id'] ?>" title="Убрать из любимых" aria-label="Убрать из любимых: <?= e($g['name']) ?>">×</button>
           </li>
         <?php endforeach; ?>
       </ul>
     <?php endif; ?>
-    <p id="lib-empty" class="profile-empty"<?= $lib ? ' hidden' : '' ?>>Библиотека пуста. Откройте <a href="index.php">каталог</a> и добавьте понравившиеся игры.</p>
+    <p id="fav-empty" class="profile-empty"<?= $favorites ? ' hidden' : '' ?>>Пока нет любимых игр. Откройте каталог, выберите игру и добавьте её в избранное на странице игры.</p>
   </section>
 </main>
 </body>
