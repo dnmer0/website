@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="ru">
+<?php require_once __DIR__ . '/auth.php'; ?><!DOCTYPE html>
+<html lang="ru"<?= html_attrs() ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <script src="i18n.js"></script>
 </head>
 <body>
-<?php $withSearch = true; include 'header.php'; ?>
+<?php $withSearch = true; include_once __DIR__ . '/header.php'; ?>
 <div class="layout">
   <aside class="side">
     <section>

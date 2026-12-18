@@ -1,13 +1,18 @@
 <?php
 // Ключ берётся бесплатно на https://rawg.io/apidocs
-const RAWG_KEY = '70edaef89899495abf92dd4f5c397e08';
+if (!defined('RAWG_KEY')) {
+    define('RAWG_KEY', '70edaef89899495abf92dd4f5c397e08');
+}
 
 // Для локальной разработки на Windows: если в тексте ошибки есть
 // "SSL certificate problem", оставьте true. На настоящем хостинге поставьте false.
-const RAWG_INSECURE_SSL = true;
+if (!defined('RAWG_INSECURE_SSL')) {
+    define('RAWG_INSECURE_SSL', true);
+}
 
 $GLOBALS['rawg_error'] = '';
 
+if (!function_exists('rawg')) {
 function rawg(string $path, array $q = []): ?array {
     $q['key'] = RAWG_KEY;
     $url = 'https://api.rawg.io/api/' . $path . '?' . http_build_query($q, '', '&');
@@ -40,4 +45,8 @@ function rawg(string $path, array $q = []): ?array {
     return $r ? json_decode($r, true) : null;
 }
 
-function e(?string $s): string { return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }
+}
+
+if (!function_exists('e')) {
+    function e(?string $s): string { return htmlspecialchars($s ?? '', ENT_QUOTES, 'UTF-8'); }
+}

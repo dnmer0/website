@@ -1,5 +1,5 @@
 <?php
-require 'config.php';
+require_once __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=utf-8');
 
 $ids = fn($k) => array_values(array_filter(array_map('intval', explode(',', $_GET[$k] ?? ''))));

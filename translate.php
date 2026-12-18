@@ -1,5 +1,5 @@
 <?php
-require 'i18n.php';
+require_once __DIR__ . '/i18n.php';
 header('Content-Type: application/json; charset=utf-8');
 $in = json_decode(file_get_contents('php://input'), true) ?: [];
 $lang = $in['lang'] ?? '';

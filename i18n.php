@@ -1,6 +1,6 @@
 <?php
 // Перевод через бесплатный (неофициальный) endpoint Google Translate. Результаты кэшируются в файлах.
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 const LANGS = ['ru' => 'Русский', 'en' => 'English', 'uk' => 'Українська', 'de' => 'Deutsch', 'fr' => 'Français',
                'es' => 'Español', 'it' => 'Italiano', 'pl' => 'Polski', 'tr' => 'Türkçe', 'zh-CN' => '中文'];

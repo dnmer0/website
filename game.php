@@ -1,6 +1,7 @@
 <?php
-require 'config.php';
-require 'i18n.php';
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/i18n.php';
 
 // RAWG отдаёт одно поле описания, но в нём нередко лежат сразу несколько языков.
 // Вытаскиваем русскую часть, если она есть; иначе вернём null (и покажем английский оригинал).
@@ -43,6 +44,8 @@ if ($g && !empty($g['name'])) {
     if (!isset($links[9]) && preg_match('~^https?://([a-z0-9-]+\.)?itch\.io(/|$)~i', $g['website'] ?? '')) $links[9] = $g['website'];
 }
 $lang = current_lang();
+$user = current_user();
+$inLib = $user && $id && in_library($user, $id);
 $genreText = ''; $descText = '';
 if ($g && !empty($g['name'])) {
     // переводится только описание (при сбое перевода останется оригинал)
@@ -51,7 +54,7 @@ if ($g && !empty($g['name'])) {
     if ($raw !== '') $descText = $lang === 'ru' ? (ru_description($raw) ?? tr_long($raw, 'ru') ?? $raw) : (tr_long($raw, $lang) ?? $raw);
 }
 ?><!DOCTYPE html>
-<html lang="ru">
+<html lang="ru"<?= html_attrs() ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,9 +62,10 @@ if ($g && !empty($g['name'])) {
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 <script src="i18n.js"></script>
+<script src="library.js" defer></script>
 </head>
 <body>
-<?php include 'header.php'; ?>
+<?php include_once __DIR__ . '/header.php'; ?>
 <?php if (!$g || empty($g['name'])): ?>
   <p class="msg">Игра не найдена. Вернитесь в каталог и выберите другую.</p>
 <?php else: ?>
@@ -72,6 +76,17 @@ if ($g && !empty($g['name'])) {
       <p class="genres"><?= e($genreText) ?></p>
       <div class="desc"><?php if ($descText !== ''): ?><?= nl2br(e($descText)) ?><?php else: ?><span>Описание отсутствует.</span><?php endif; ?></div>
     </div>
+    <div class="actions">
+      <div class="libbox">
+        <h2>Библиотека</h2>
+        <?php if ($user): ?>
+          <button type="button" class="store alt" data-lib="<?= $inLib ? 'remove' : 'add' ?>" data-id="<?= $id ?>"
+                  data-text-add="Добавить в собственную библиотеку" data-text-remove="Убрать из библиотеки"><?= $inLib ? 'Убрать из библиотеки' : 'Добавить в собственную библиотеку' ?></button>
+        <?php else: ?>
+          <a class="store alt" href="index.php?auth=login&amp;next=<?= rawurlencode('game.php?id=' . $id) ?>">Добавить в собственную библиотеку</a>
+          <p class="genres">Войдите, чтобы сохранять игры.</p>
+        <?php endif; ?>
+      </div>
     <aside class="buy">
       <h2>Где купить</h2>
       <?php if ($links): ?>
@@ -82,6 +97,7 @@ if ($g && !empty($g['name'])) {
         <p class="genres">Игры нет в Steam, Epic Games, PlayStation Store, itch.io и GOG.</p>
       <?php endif; ?>
     </aside>
+    </div>
   </div>
 <?php endif; ?>
 </body>

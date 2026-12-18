@@ -73,3 +73,166 @@ main{padding:20px;min-width:0}
 .menu button{display:block;width:100%;padding:8px 12px;text-align:left;background:none;border:0;color:var(--text);font:inherit;cursor:pointer}
 .menu button:hover{color:var(--acc)}
 .menu button[aria-current="true"]{color:var(--acc);font-weight:600}
+
+/* ---- аккаунт, формы входа, профиль, библиотека ---- */
+.icon.on{color:var(--acc);border-color:var(--acc)}
+.btn{display:inline-block;padding:10px 20px;background:var(--acc);color:var(--on-acc);border:1px solid var(--acc);border-radius:4px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt,.store.alt{background:transparent;color:var(--acc)}
+.btn.alt:hover,.store.alt:hover{background:var(--acc);color:var(--on-acc);filter:none}
+
+.auth{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:24px;justify-content:center;padding:40px 20px}
+.card{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:4px;align-self:start}
+.card h1{margin:0;font-size:24px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.field input{padding:9px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;font:inherit;font-weight:400}
+.field input:focus{border-color:var(--acc)}
+.err{margin:0;padding:8px 12px;border-left:3px solid #d9534f;background:rgba(217,83,79,.12)}
+.card .hint{margin:0}
+
+.profile{max-width:1200px;margin:0 auto}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.phead h1{margin:0 0 4px;font-size:32px;overflow-wrap:anywhere}
+.phead .genres{margin:0}
+.profile h2{margin:0 0 14px;font-size:20px}
+.cardwrap{position:relative}
+.rm{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:30px;height:30px;padding:0;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
+.rm:hover{background:#d9534f}
+
+.actions{display:flex;gap:24px;align-self:start}
+.libbox{display:flex;flex-direction:column;gap:10px;width:220px}
+.libbox h2{margin:0 0 4px;font-size:15px}
+.libbox .genres{margin:0;font-size:13px}
+.buy{width:240px}
+button.store{width:100%;border:1px solid var(--acc);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+button.store:disabled{opacity:.6;cursor:wait}
+.info{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:800px){
+  .info{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .libbox,.buy{width:auto}
+}
+
+
+/* Выпадающее окно входа и регистрации */
+.account{position:relative;flex:none}
+.account-menu{position:absolute;right:0;top:48px;z-index:20;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 76px);overflow-y:auto;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.account-form{display:flex;flex-direction:column;gap:12px}
+.account-form h2{margin:0 0 2px;font-size:20px}
+.account-form .field{font-size:13px}
+.account-form .field input{width:100%;min-width:0}
+.account-form .btn{width:100%;text-align:center}
+.account-switch{padding:4px 0;background:none;border:0;color:var(--acc);font:inherit;font-size:13px;text-align:center;cursor:pointer}
+.account-switch:hover{text-decoration:underline}
+.account-form .hint{font-size:12px}
+.account-form .err{font-size:13px}
+@media(max-width:480px){.top{gap:8px;padding:8px 10px}.brand{font-size:16px;margin-right:0}.account-menu{right:-2px;top:46px}}
+
+
+/* Профиль: композиция в три колонки, в цветах основного интерфейса */
+.profile-menu{width:220px;padding:6px}
+.profile-menu a{display:block;padding:10px 12px;color:var(--text);text-decoration:none;border-radius:3px}
+.profile-menu a:hover{color:var(--acc);background:var(--bg)}
+
+.profile-page{
+  display:grid;
+  grid-template-columns:minmax(230px,27%) minmax(280px,39%) minmax(300px,34%);
+  min-height:calc(100vh - 60px);
+  max-width:1500px;
+  margin:0 auto;
+  padding:22px 18px 36px;
+  align-items:stretch;
+}
+.profile-about,.profile-genres,.profile-library{min-width:0;padding:24px 28px}
+.profile-about{display:flex;flex-direction:column;align-items:center;text-align:center}
+.profile-avatar{
+  display:grid;place-items:center;
+  width:150px;height:150px;margin:18px auto 12px;
+  border:1px solid var(--line);border-radius:50%;
+  background:var(--panel);color:var(--acc);
+  font-size:54px;font-weight:400;
+}
+.profile-about h1{margin:0;font-size:32px;font-weight:400;overflow-wrap:anywhere}
+.about-block{align-self:stretch;margin-top:30px;text-align:left}
+.about-block h2{margin:0 0 8px;font-size:24px;font-weight:400}
+.about-block p{margin:0;color:var(--mut);font-size:14px}
+.profile-logout{margin-top:auto;padding-top:30px}
+.profile-logout-button{
+  padding:7px 0;background:none;border:0;color:var(--mut);
+  font:inherit;cursor:pointer
+}
+.profile-logout-button:hover{color:var(--acc)}
+
+.profile-genres{
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  text-align:center;
+}
+.profile-genres h2{margin:22px 0 4px;font-size:22px;font-weight:400}
+.profile-muted{margin:0;color:var(--mut);font-size:13px}
+.genre-list{
+  display:flex;flex-direction:column;gap:0;
+  max-width:360px;margin:28px auto 0;padding:0;
+  list-style:none;text-align:left
+}
+.genre-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 4px;border-bottom:1px solid var(--line)
+}
+.genre-list li span{overflow-wrap:anywhere}
+.genre-list li strong{flex:none;color:var(--acc);font-weight:500}
+.genre-total{margin:22px 0 0;color:var(--mut);font-size:13px}
+.genre-total strong{color:var(--text);font-weight:500}
+.profile-empty-small{max-width:300px;margin:32px auto;color:var(--mut);font-size:14px;line-height:1.5}
+
+.profile-library{padding-left:30px;padding-right:18px}
+.profile-library h2{margin:22px 0 2px;font-size:22px;font-weight:400}
+.library-catalog-link{
+  display:inline-block;margin-bottom:20px;
+  color:var(--mut);font-size:13px;text-decoration:none
+}
+.library-catalog-link:hover{color:var(--acc);text-decoration:underline}
+.library-list{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.library-list-item{
+  position:relative;display:flex;align-items:center;min-height:82px;
+  padding:10px 42px 10px 0;border-bottom:1px solid var(--line)
+}
+.library-list-game{display:flex;align-items:center;gap:13px;min-width:0;color:var(--text);text-decoration:none}
+.library-list-game img,.library-no-image{
+  flex:none;width:86px;height:58px;object-fit:cover;
+  background:var(--panel)
+}
+.library-no-image{display:grid;place-items:center;color:var(--mut);font-size:11px;text-align:center}
+.library-game-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.library-game-info strong{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.library-game-info small{color:var(--mut);font-size:11px;line-height:1.35}
+.library-list-game:hover strong{color:var(--acc)}
+.library-remove{top:50%;right:2px;transform:translateY(-50%)}
+.profile-empty{padding:24px 0;color:var(--mut);font-size:14px}
+.profile-empty a{color:var(--acc)}
+
+@media(max-width:980px){
+  .profile-page{grid-template-columns:minmax(210px,1fr) minmax(260px,1.2fr)}
+  .profile-genres{border-right:0}
+  .profile-library{
+    grid-column:1/-1;border-top:1px solid var(--line);
+    padding:24px 28px
+  }
+  .profile-library h2{margin-top:0}
+  .library-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+}
+@media(max-width:620px){
+  .profile-page{grid-template-columns:1fr;padding:8px 12px 28px}
+  .profile-about{padding:22px 18px}
+  .profile-avatar{width:112px;height:112px;font-size:42px}
+  .profile-about h1{font-size:28px}
+  .about-block{margin-top:22px}
+  .about-block h2{font-size:22px}
+  .profile-genres{
+    border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:18px 18px 24px
+  }
+  .profile-genres h2,.profile-library h2{margin-top:8px}
+  .profile-library{grid-column:auto;border-top:0;padding:22px 18px}
+  .library-list{display:flex}
+}
